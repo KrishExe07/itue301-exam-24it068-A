@@ -5,9 +5,9 @@ const parcelEvents = require('../events/parcelEvents');
 const { calculateParcelCharge, generateTrackingId } = require('../utils/parcelHelpers');
 
 const NEXT_PARCEL_STATUS = {
-  booked: 'in_transit',
-  in_transit: 'out_for_delivery',
-  out_for_delivery: 'delivered',
+  booked: 'in-transit',
+  'in-transit': 'out-for-delivery',
+  'out-for-delivery': 'delivered',
 };
 
 /**
@@ -148,7 +148,7 @@ const cancelParcel = async (req, res, next) => {
 /**
  * PATCH /api/v1/parcels/:id/status
  * Agent/Admin endpoint enforcing sequential status progression:
- * booked -> in_transit -> out_for_delivery -> delivered
+ * booked -> in-transit -> out-for-delivery -> delivered
  */
 const updateParcelStatus = async (req, res, next) => {
   try {

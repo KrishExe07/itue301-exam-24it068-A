@@ -1,7 +1,7 @@
 const STATUS_LABELS = {
   booked: 'Booked',
-  in_transit: 'In Transit',
-  out_for_delivery: 'Out for Delivery',
+  'in-transit': 'In Transit',
+  'out-for-delivery': 'Out for Delivery',
   delivered: 'Delivered',
   cancelled: 'Cancelled',
 };

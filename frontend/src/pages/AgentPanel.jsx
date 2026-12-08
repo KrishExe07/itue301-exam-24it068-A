@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import { fetchHubs, updateHub, updateParcelStatus } from '../services/api';
 
 const STATUS_OPTIONS = [
-  { value: 'in_transit', label: 'In Transit (from Booked)' },
-  { value: 'out_for_delivery', label: 'Out for Delivery (from In Transit)' },
+  { value: 'in-transit', label: 'In Transit (from Booked)' },
+  { value: 'out-for-delivery', label: 'Out for Delivery (from In Transit)' },
   { value: 'delivered', label: 'Delivered (from Out for Delivery)' },
 ];
 
@@ -15,7 +15,7 @@ export default function AgentPanel() {
 
   // Parcel status transition state
   const [parcelId, setParcelId] = useState('');
-  const [targetStatus, setTargetStatus] = useState('in_transit');
+  const [targetStatus, setTargetStatus] = useState('in-transit');
   const [statusLoading, setStatusLoading] = useState(false);
   const [statusError, setStatusError] = useState('');
   const [updatedParcel, setUpdatedParcel] = useState(null);
@@ -119,7 +119,7 @@ export default function AgentPanel() {
           {updatedParcel && (
             <div className="alert alert-success" role="status">
               Parcel <strong>{updatedParcel.trackingId}</strong> updated to{' '}
-              <strong className="uppercase">{updatedParcel.status.replaceAll('_', ' ')}</strong>.
+              <strong className="uppercase">{updatedParcel.status.replaceAll('-', ' ')}</strong>.
             </div>
           )}
 

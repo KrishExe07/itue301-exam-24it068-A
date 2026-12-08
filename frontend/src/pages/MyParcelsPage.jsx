@@ -7,8 +7,8 @@ import { cancelParcel, fetchMyParcels } from '../services/api';
 const STATUS_FILTERS = [
   { value: 'all', label: 'All' },
   { value: 'booked', label: 'Booked' },
-  { value: 'in_transit', label: 'In Transit' },
-  { value: 'out_for_delivery', label: 'Out for Delivery' },
+  { value: 'in-transit', label: 'In Transit' },
+  { value: 'out-for-delivery', label: 'Out for Delivery' },
   { value: 'delivered', label: 'Delivered' },
   { value: 'cancelled', label: 'Cancelled' },
 ];
@@ -42,7 +42,7 @@ export default function MyParcelsPage() {
           navigate('/', { replace: true });
           return;
         }
-        setError(err.message || 'Failed to load parcels. Please try again.');
+        setError('Unable to load your parcels. Please try again.');
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -144,7 +144,7 @@ export default function MyParcelsPage() {
           <p>
             {statusFilter === 'all'
               ? "You haven't booked any parcels yet."
-              : `No parcels match the '${statusFilter.replaceAll('_', ' ')}' filter.`}
+              : `No parcels match the '${statusFilter.replaceAll('-', ' ')}' filter.`}
           </p>
           <Link to="/book" className="btn btn-primary">
             Book Your First Parcel

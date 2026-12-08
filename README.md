@@ -166,7 +166,7 @@ npm run dev
 | `POST` | `/api/v1/parcels` | JWT | Validates hub operational status, computes charge server-side, generates `SP...` trackingId, emits `parcel-booked`, returns 201 |
 | `GET` | `/api/v1/parcels/my` | JWT | Fetches logged-in customer's parcels sorted newest first, populates `originHubId` (`name`, `city`) |
 | `PATCH` | `/api/v1/parcels/:id/cancel` | JWT (Owner) | Cancels a parcel **only** when `status === 'booked'` |
-| `PATCH` | `/api/v1/parcels/:id/status` | JWT + `agent`/`admin` | Enforces sequential progression: `booked` → `in_transit` → `out_for_delivery` → `delivered` |
+| `PATCH` | `/api/v1/parcels/:id/status` | JWT + `agent`/`admin` | Enforces sequential progression: `booked` → `in-transit` → `out-for-delivery` → `delivered` |
 
 ### Pricing Formula (Calculated on Render in UI & Enforced on Backend)
 - **Standard:** $\text{round}(50 + 20 \times \text{weightKg})$
@@ -193,7 +193,7 @@ SwiftParcel's REST API operates at **Richardson Maturity Model Level 2**:
 | Build Variant | Main JS Bundle | Main JS (Gzip) | Separate `AgentPanel` Chunk | Modules | Build Time |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Before Lazy Loading** (eager import) | `187.53 kB` (`index-DMRteEnr.js`) | `59.92 kB` | None (bundled in main JS) | `40` | `832 ms` |
-| **After Lazy Loading** (`React.lazy` + `Suspense`) | `184.65 kB` (`index-DxcuXwhb.js`) | `59.62 kB` | **`4.42 kB`** (`AgentPanel-kr8gpKew.js`, gzip `1.65 kB`) | `41` | `720 ms` |
+| **After Lazy Loading** (`React.lazy` + `Suspense`) | `184.65 kB` (`index-DdxUrfpG.js`) | `59.62 kB` | **`4.42 kB`** (`AgentPanel-DreGLHo2.js`, gzip `1.65 kB`) | `41` | `795 ms` |
 
 ### How to Test Lazy Loading in Chrome DevTools (Slow 3G)
 
@@ -217,9 +217,9 @@ SwiftParcel's REST API operates at **Richardson Maturity Model Level 2**:
 ### Observed Non-Blocking EventEmitter Verification
 
 In `backend/controllers/parcelController.js`, `parcelEvents.emit('parcel-booked', ...)` fires without `await`. Measured locally via `verify_backend.js`:
-- `parcelEvents.emit(...)` returned to the caller in **`0 ms`**.
-- `[NOTIFY] start` logged immediately (`2026-12-08T08:04:04.007Z`).
-- `[NOTIFY] done` completed asynchronously ~2 seconds later without delaying the HTTP `201` response.
+- `parcelEvents.emit(...)` returned to the caller in **`1 ms`**.
+- `[NOTIFY] start` logged immediately (`2026-12-08T08:27:46.868Z`).
+- `[NOTIFY] done` completed asynchronously ~2 seconds later (`2026-12-08T08:27:48.882Z`) without delaying the HTTP `201` response.
 
 ### Scaling Analysis: 3 Backend Instances Behind a Load Balancer
 
@@ -244,7 +244,7 @@ If SwiftParcel scales horizontally to **3 Node.js backend instances** behind a l
 6. **Book parcel (invalid weight or non-operational hub):** `POST /api/v1/parcels` → verify `400 Bad Request`.
 7. **Invalid ObjectId check:** `PATCH /api/v1/parcels/invalid-id/cancel` → verify `400 CastError`.
 8. **Customer parcel list & cancellation:** `GET /api/v1/parcels/my` → `PATCH /api/v1/parcels/:id/cancel` → verify status becomes `cancelled`.
-9. **Agent status progression & cache invalidation:** Login as agent → `PATCH /api/v1/parcels/:id/status` (`booked` → `in_transit` → `out_for_delivery` → `delivered`) and `PATCH /api/v1/hubs/:id` → verify next `GET /api/v1/hubs` returns `X-Cache: MISS`.
+9. **Agent status progression & cache invalidation:** Login as agent → `PATCH /api/v1/parcels/:id/status` (`booked` → `in-transit` → `out-for-delivery` → `delivered`) and `PATCH /api/v1/hubs/:id` → verify next `GET /api/v1/hubs` returns `X-Cache: MISS`.
 
 ---
 

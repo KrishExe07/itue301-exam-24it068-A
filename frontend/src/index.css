@@ -644,12 +644,12 @@ a {
   color: #1e40af;
 }
 
-.status-in_transit {
+.status-in-transit {
   background: #fef3c7;
   color: #92400e;
 }
 
-.status-out_for_delivery {
+.status-out-for-delivery {
   background: #ede9fe;
   color: #5b21b6;
 }

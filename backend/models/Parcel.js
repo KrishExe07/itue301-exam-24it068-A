@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const PARCEL_STATUSES = ['booked', 'in_transit', 'out_for_delivery', 'delivered', 'cancelled'];
+const PARCEL_STATUSES = ['booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'];
 
 const parcelSchema = new mongoose.Schema(
   {
